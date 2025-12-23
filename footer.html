@@ -1,0 +1,250 @@
+
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Footer - ACKD2 Real Estate</title>
+
+  <style>
+    :root{
+      --black:#000000;
+
+      --beige-1:#f3ead7;
+      --beige-2:#e7d8b7;
+
+      --text: rgba(243,234,215,.95);
+      --muted: rgba(231,216,183,.70);
+
+      --stroke: rgba(231,216,183,.22);
+      --stroke-soft: rgba(231,216,183,.14);
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+
+      --focus: 0 0 0 3px rgba(231,216,183,.28);
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .ack-footer{
+      border-top: 1px solid var(--stroke-soft);
+      background: var(--black); /* Black only */
+      padding: 26px 16px;
+    }
+
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1.15fr .9fr .95fr;
+      gap: 14px;
+      align-items:start;
+    }
+
+    .card{
+      border: 1px solid var(--stroke-soft);
+      background: var(--black); /* Black only */
+      border-radius: var(--radius-xl);
+      padding: 16px;
+    }
+
+    .title{
+      margin:0 0 10px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 15px;
+      color: var(--beige-1);
+    }
+
+    .muted{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .links{
+      margin-top: 10px;
+      display:flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .links a{
+      text-decoration:none;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: transform .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .links a:hover{
+      color: var(--beige-1);
+      border-color: var(--stroke-soft);
+      transform: translateY(-1px);
+    }
+
+    .newsletter{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .newsletter input{
+      flex: 1;
+      min-width: 200px;
+      background: var(--black); /* Black only */
+      border: 1px solid var(--stroke-soft);
+      color: var(--beige-1);
+      padding: 12px 12px;
+      border-radius: 14px;
+      outline:none;
+    }
+    .newsletter input::placeholder{ color: rgba(231,216,183,.55); }
+    .newsletter input:focus{
+      box-shadow: var(--focus);
+      border-color: var(--stroke);
+    }
+
+    .btn{
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      padding: 12px 14px;
+      cursor:pointer;
+      font-weight: 900;
+      letter-spacing: .2px;
+      color: var(--beige-1);
+      background: var(--black); /* Black only */
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(231,216,183,.35); }
+    .btn:focus{ outline:none; box-shadow: var(--focus); }
+
+    .bottom{
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding-top: 14px;
+      border-top: 1px dashed var(--stroke-soft);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--black); /* Black only */
+      color: rgba(231,216,183,.85);
+    }
+
+    @media (max-width: 920px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <footer class="ack-footer" id="contact" role="contentinfo">
+    <div class="wrap">
+      <section class="card">
+        <h3 class="title">ACKD2 Real Estate</h3>
+        <p class="muted">
+          A premium platform for showcasing real estate opportunities, delivering advisory services,
+          and publishing property market studies — with a pure black background and beige details.
+        </p>
+
+        <div class="newsletter" aria-label="Newsletter signup">
+          <input id="ackEmail" type="email" inputmode="email" autocomplete="email" placeholder="Email for updates" />
+          <button class="btn" id="ackSubscribe" type="button">Subscribe</button>
+        </div>
+        <p class="muted" id="ackSubMsg" style="margin-top:10px;"></p>
+      </section>
+
+      <section class="card">
+        <h3 class="title">Quick Links</h3>
+        <div class="links">
+          <a href="#opportunities">Opportunities</a>
+          <a href="#consulting">Consulting</a>
+          <a href="#studies">Studies</a>
+          <a href="#insights">Insights</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="title">Support</h3>
+        <div class="links">
+          <a href="#policy" onclick="window.dispatchEvent(new CustomEvent('ack:openPolicy')); return false;">Policies</a>
+          <a href="#privacy" onclick="window.dispatchEvent(new CustomEvent('ack:openPrivacy')); return false;">Privacy</a>
+          <a href="#contact" onclick="window.dispatchEvent(new CustomEvent('ack:openContact')); return false;">Contact</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom">
+      <div>© <span id="ackYear"></span> ACKD2 Real Estate. All rights reserved.</div>
+      <div class="pill">
+        <span>🔒 Secure by design</span>
+        <span>•</span>
+        <span>📍 MENA focus</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const byId = (id) => document.getElementById(id);
+
+      const year = byId("ackYear");
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      const email = byId("ackEmail");
+      const btn = byId("ackSubscribe");
+      const msg = byId("ackSubMsg");
+
+      function isValidEmail(v){
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || "").trim());
+      }
+
+      if (btn && email && msg) {
+        btn.addEventListener("click", () => {
+          const v = String(email.value || "").trim();
+          if (!isValidEmail(v)) {
+            msg.textContent = "Please enter a valid email.";
+            return;
+          }
+
+          // Demo: local-only store
+          try{
+            const raw = localStorage.getItem("ack_subscribers");
+            const list = raw ? JSON.parse(raw) : [];
+            const safeList = Array.isArray(list) ? list : [];
+            if (!safeList.includes(v)) safeList.push(v);
+            localStorage.setItem("ack_subscribers", JSON.stringify(safeList));
+            msg.textContent = "Subscribed successfully ✓";
+            email.value = "";
+          }catch{
+            msg.textContent = "Something went wrong. Try again.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

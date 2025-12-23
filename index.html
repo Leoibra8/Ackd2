@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ACKD2 Real Estate | Opportunities • Consulting • Studies</title>
+  <meta name="description" content="ACKD2 Real Estate - showcasing real estate opportunities, consulting services, and market studies with a premium black & beige identity." />
+
+  <style>
+    :root{
+      --black-950:#070707;
+      --black-900:#0b0b0c;
+      --black-850:#101013;
+      --black-800:#131318;
+      --black-700:#191a1f;
+
+      --beige-1:#f3ead7;
+      --beige-2:#e7d8b7;
+      --beige-3:#d8c7a3;
+
+      --text:#f7f2e8;
+      --muted: rgba(247,242,232,.72);
+
+      --stroke: rgba(231,216,183,.14);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+
+      --focus: 0 0 0 3px rgba(231,216,183,.28);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(1100px 620px at 15% -20%, rgba(231,216,183,.12), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(243,234,215,.10), transparent 55%),
+        linear-gradient(180deg, var(--black-950), var(--black-800));
+      color: var(--text);
+    }
+
+    a{ color: inherit; }
+
+    #headerMount, #footerMount{ width: 100%; }
+
+    .container{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    .hero{
+      margin-top: 16px;
+      border: 1px solid rgba(231,216,183,.16);
+      background:
+        radial-gradient(900px 420px at 20% 0%, rgba(231,216,183,.16), transparent 62%),
+        linear-gradient(180deg, rgba(231,216,183,.06), rgba(19,19,24,.22));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+    }
+
+    .heroContent{
+      padding: 26px 22px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(231,216,183,.16);
+      background: rgba(231,216,183,.06);
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .title{
+      margin:0;
+      font-size: clamp(24px, 3.2vw, 40px);
+      line-height: 1.18;
+      letter-spacing: .2px;
+    }
+
+    .subtitle{
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 62ch;
+    }
+
+    .ctaRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn{
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(231,216,183,.18);
+      cursor:pointer;
+      transition: transform .15s ease, filter .15s ease, background .15s ease;
+      user-select:none;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:focus{ outline:none; box-shadow: var(--focus); }
+
+    .btnPrimary{
+      background: linear-gradient(180deg, var(--beige-1), var(--beige-2));
+      color: #0b0b0c;
+      border-color: rgba(231,216,183,.22);
+    }
+    .btnGhost{
+      background: rgba(231,216,183,.06);
+      color: var(--text);
+    }
+
+    .heroPanel{
+      padding: 22px;
+      border-left: 1px solid rgba(231,216,183,.12);
+      background:
+        radial-gradient(700px 380px at 70% 0%, rgba(231,216,183,.10), transparent 60%),
+        linear-gradient(180deg, rgba(19,19,24,.18), rgba(7,7,7,.25));
+    }
+
+    .panelCard{
+      border: 1px solid rgba(231,216,183,.14);
+      background: rgba(231,216,183,.06);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+    }
+
+    .stat{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(231,216,183,.16);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stat strong{ color: var(--text); font-size: 14px; }
+    .stat:last-child{ border-bottom:none; }
+
+    .section{
+      margin-top: 18px;
+      border: 1px solid rgba(231,216,183,.14);
+      background: rgba(231,216,183,.04);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+    }
+
+    .sectionHead{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sectionTitle{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: .2px;
+      font-weight: 900;
+      color: rgba(243,234,215,.92);
+    }
+
+    .filters{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .chip, select{
+      background: rgba(231,216,183,.06);
+      border: 1px solid rgba(231,216,183,.16);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-size: 13px;
+    }
+    select:focus{ box-shadow: var(--focus); }
+
+    .chip{
+      cursor:pointer;
+      user-select:none;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(231,216,183,.10);
+      border-color: rgba(231,216,183,.20);
+    }
+    .chip.active{
+      background: linear-gradient(180deg, rgba(243,234,215,.18), rgba(231,216,183,.08));
+      border-color: rgba(231,216,183,.22);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .card{
+      border: 1px solid rgba(231,216,183,.14);
+      background:
+        radial-gradient(520px 240px at 20% 0%, rgba(231,216,183,.14), transparent 60%),
+        rgba(231,216,183,.05);
+      border-radius: var(--radius-xl);
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.25);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      display:flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(231,216,183,.20);
+      background:
+        radial-gradient(520px 240px at 20% 0%, rgba(231,216,183,.16), transparent 60%),
+        rgba(231,216,183,.06);
+    }
+
+    .thumb{
+      height: 140px;
+      border-radius: 16px;
+      border: 1px solid rgba(231,216,183,.14);
+      background:
+        linear-gradient(135deg, rgba(243,234,215,.16), rgba(231,216,183,.06)),
+        radial-gradient(300px 180px at 70% 0%, rgba(0,0,0,.35), transparent 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: rgba(231,216,183,.80);
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .cTitle{
+      margin: 10px 0 0;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+
+    .cMeta{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.85;
+      flex: 1;
+    }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tag{
+      font-size: 12px;
+      color: rgba(231,216,183,.88);
+      border: 1px solid rgba(231,216,183,.16);
+      background: rgba(231,216,183,.05);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btnSmall{
+      border-radius: 14px;
+      border: 1px solid rgba(231,216,183,.22);
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 900;
+      letter-spacing: .2px;
+      color: #0b0b0c;
+      background: linear-gradient(180deg, var(--beige-1), var(--beige-2));
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btnSmall:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .btnSmall:focus{ outline:none; box-shadow: var(--focus); }
+
+    /* Modal */
+    .overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 14px;
+      z-index: 120;
+    }
+    .overlay.open{ display:flex; }
+
+    .modal{
+      width: min(760px, 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(231,216,183,.18);
+      background: linear-gradient(180deg, rgba(19,19,24,.92), rgba(7,7,7,.96));
+      box-shadow: 0 18px 70px rgba(0,0,0,.6);
+      overflow:hidden;
+    }
+
+    .modalHead{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(231,216,183,.12);
+    }
+    .modalHead strong{ letter-spacing: .2px; }
+
+    .iconBtn{
+      background: rgba(231,216,183,.06);
+      border: 1px solid rgba(231,216,183,.14);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+    }
+    .iconBtn:focus{ outline:none; box-shadow: var(--focus); }
+
+    .modalBody{
+      padding: 14px 16px 16px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 13px;
+    }
+
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label{
+      font-size: 12px;
+      color: rgba(243,234,215,.88);
+    }
+
+    .field input, .field select, .field textarea{
+      background: rgba(231,216,183,.06);
+      border: 1px solid rgba(231,216,183,.16);
+      color: var(--text);
+      padding: 12px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-size: 13px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus{
+      box-shadow: var(--focus);
+      border-color: rgba(231,216,183,.22);
+    }
+
+    .field textarea{
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form .span2{ grid-column: span 2; }
+
+    .modalFoot{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid rgba(231,216,183,.12);
+      flex-wrap: wrap;
+    }
+
+    .note{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .heroPanel{ border-left:none; border-top: 1px solid rgba(231,216,183,.12); }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px){
+      .grid{ grid-template-columns: 1fr; }
+      .form{ grid-template-columns: 1fr; }
+      .form .span2{ grid-column: span 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="headerMount"></div>
+
+  <main class="container">
+    <section class="hero" id="top">
+      <div class="heroGrid">
+        <div class="heroContent">
+          <div class="kicker">Black & Beige • High-end real estate presentation</div>
+          <h1 class="title">Find high-potential real estate opportunities with a research-driven approach.</h1>
+          <p class="subtitle">
+            ACKD2 Real Estate showcases curated opportunities, delivers consulting, and publishes studies that help investors and owners
+            make clearer decisions. This template is front-end only and ready to connect to your backend later.
+          </p>
+
+          <div class="ctaRow">
+            <button class="btn btnPrimary" id="openConsulting" type="button">Request Consultation</button>
+            <button class="btn btnGhost" id="scrollOpp" type="button">Explore Opportunities</button>
+          </div>
+        </div>
+
+        <aside class="heroPanel">
+          <div class="panelCard">
+            <div class="stat"><span>📊 Market Studies</span><strong>Snapshots & Reports</strong></div>
+            <div class="stat"><span>🏢 Opportunities</span><strong>Curated Listings</strong></div>
+            <div class="stat"><span>🧭 Consulting</span><strong>Strategy Sessions</strong></div>
+            <div class="stat"><span>🧾 Due Diligence</span><strong>Checklists</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="opportunities">
+      <div class="sectionHead">
+        <h2 class="sectionTitle">Opportunities</h2>
+        <div class="filters">
+          <span class="chip active" data-type="all">All</span>
+          <span class="chip" data-type="residential">Residential</span>
+          <span class="chip" data-type="commercial">Commercial</span>
+          <span class="chip" data-type="land">Land</span>
+          <select id="sortSelect" aria-label="Sort opportunities">
+            <option value="featured">Featured</option>
+            <option value="roiDesc">ROI: High to Low</option>
+            <option value="priceAsc">Price: Low to High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="oppGrid" aria-label="Opportunities grid"></div>
+    </section>
+
+    <section class="section" id="consulting">
+      <div class="sectionHead">
+        <h2 class="sectionTitle">Consulting</h2>
+        <div class="note">Click “Request Consultation” to open the form.</div>
+      </div>
+
+      <div class="grid" id="consultGrid"></div>
+    </section>
+
+    <section class="section" id="studies">
+      <div class="sectionHead">
+        <h2 class="sectionTitle">Studies</h2>
+        <div class="note">Research cards you can later connect to a CMS.</div>
+      </div>
+
+      <div class="grid" id="studyGrid"></div>
+    </section>
+
+    <section class="section" id="insights">
+      <div class="sectionHead">
+        <h2 class="sectionTitle">Insights</h2>
+        <div class="note">Short highlights and market notes.</div>
+      </div>
+
+      <div style="color: rgba(247,242,232,.74); line-height: 2; font-size: 14px;">
+        <p style="margin:0;">
+          This is a clean base for a real estate website. You can add authentication (JWT/OAuth2), secure APIs (HTTPS),
+          and data validation when you connect to your backend.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerMount"></div>
+
+  <!-- Consultation Modal -->
+  <div class="overlay" id="consultOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Consultation request">
+      <div class="modalHead">
+        <strong>Request a Consultation</strong>
+        <button class="iconBtn" id="closeConsult" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="note">
+          Demo form (front-end only). In production: send via HTTPS to your backend, validate inputs, and log errors.
+        </div>
+
+        <form class="form" id="consultForm" novalidate>
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required />
+          </div>
+
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="Consulting">Consulting</option>
+              <option value="Study">Study / Report</option>
+              <option value="Opportunity">Opportunity Review</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="budget">Budget range</label>
+            <select id="budget" name="budget" required>
+              <option value="Under 500k">Under 500k</option>
+              <option value="500k - 1M">500k - 1M</option>
+              <option value="1M - 3M">1M - 3M</option>
+              <option value="3M+">3M+</option>
+            </select>
+          </div>
+
+          <div class="field span2">
+            <label for="details">Details</label>
+            <textarea id="details" name="details" maxlength="800" placeholder="Tell us what you need..."></textarea>
+          </div>
+
+          <div class="modalFoot span2">
+            <span class="note" id="formMsg"></span>
+            <button class="btnSmall" type="submit">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const headerMount = $("#headerMount");
+      const footerMount = $("#footerMount");
+
+      const oppGrid = $("#oppGrid");
+      const consultGrid = $("#consultGrid");
+      const studyGrid = $("#studyGrid");
+      const sortSelect = $("#sortSelect");
+
+      const consultOverlay = $("#consultOverlay");
+      const closeConsult = $("#closeConsult");
+      const consultForm = $("#consultForm");
+      const formMsg = $("#formMsg");
+
+      let activeType = "all";
+      let searchQuery = "";
+
+      const OPPORTUNITIES = [
+        { id:"o1", title:"Residential Villa • Riyadh", type:"residential", price: 2400000, roi: 8.1, desc:"Prime neighborhood, strong rental demand, clean legal status.", badge:"Featured" },
+        { id:"o2", title:"Commercial Offices • Jeddah", type:"commercial", price: 5100000, roi: 9.4, desc:"Long-term tenants, flexible space, near business district.", badge:"ROI" },
+        { id:"o3", title:"Land Plot • Eastern Province", type:"land", price: 1800000, roi: 7.6, desc:"Development potential, zoning-ready, infrastructure nearby.", badge:"Growth" },
+        { id:"o4", title:"Apartment Building • Dammam", type:"residential", price: 3900000, roi: 8.8, desc:"Stable occupancy, maintenance managed, clear documentation.", badge:"Stable" },
+        { id:"o5", title:"Retail Space • Makkah", type:"commercial", price: 3200000, roi: 8.5, desc:"High foot traffic, strong lease terms, near key routes.", badge:"Demand" },
+        { id:"o6", title:"Land (Corner) • North Riyadh", type:"land", price: 2600000, roi: 7.9, desc:"Corner plot, ideal for mixed-use, strategic access.", badge:"Strategic" },
+      ];
+
+      const CONSULTING = [
+        { id:"c1", title:"Investment Strategy Session", desc:"Define goals, risk profile, and a step-by-step acquisition plan.", tag:"Consulting" },
+        { id:"c2", title:"Opportunity Due Diligence", desc:"Legal, financial, and operational checks before committing.", tag:"Advisory" },
+        { id:"c3", title:"Portfolio Optimization", desc:"Improve cash flow, reduce risk, and structure holdings.", tag:"Planning" },
+      ];
+
+      const STUDIES = [
+        { id:"s1", title:"Market Snapshot: 2025 Q4", desc:"Trends, demand drivers, and pricing ranges by city.", tag:"Study" },
+        { id:"s2", title:"Rental Yield Benchmarks", desc:"Yield comparisons for residential vs commercial segments.", tag:"Report" },
+        { id:"s3", title:"Development Feasibility Notes", desc:"Key assumptions for feasibility and cost sensitivity.", tag:"Analysis" },
+      ];
+
+      function safeText(v){
+        return String(v || "").replace(/[<>]/g, "").trim().slice(0, 90);
+      }
+
+      async function inject(fileName, mountEl){
+        const res = await fetch(fileName, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load: " + fileName);
+        mountEl.innerHTML = await res.text();
+      }
+
+      function formatMoney(v){
+        const n = Number(v) || 0;
+        return n.toLocaleString("en-US");
+      }
+
+      function cardOpportunity(x){
+        return `
+          <article class="card">
+            <div class="thumb" aria-hidden="true">ACKD2</div>
+            <h3 class="cTitle">${x.title}</h3>
+            <p class="cMeta">${x.desc}</p>
+            <div class="row">
+              <span class="tag">${x.badge} • ROI ${x.roi}%</span>
+              <button class="btnSmall" type="button" data-open="${x.id}">Details</button>
+            </div>
+            <div class="row">
+              <span class="note">Price</span>
+              <strong style="color: rgba(231,216,183,.92)">${formatMoney(x.price)}</strong>
+            </div>
+          </article>
+        `;
+      }
+
+      function cardSimple(x){
+        return `
+          <article class="card">
+            <div class="thumb" aria-hidden="true">ACKD2</div>
+            <h3 class="cTitle">${x.title}</h3>
+            <p class="cMeta">${x.desc}</p>
+            <div class="row">
+              <span class="tag">${x.tag}</span>
+              <button class="btnSmall" type="button" data-open-consult>Request</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function applyFilters(list){
+        let out = list.slice();
+
+        if (activeType !== "all") out = out.filter(x => x.type === activeType);
+
+        if (searchQuery){
+          const q = searchQuery.toLowerCase();
+          out = out.filter(x =>
+            x.title.toLowerCase().includes(q) ||
+            x.desc.toLowerCase().includes(q) ||
+            String(x.roi).includes(q)
+          );
+        }
+
+        const s = sortSelect ? sortSelect.value : "featured";
+        if (s === "priceAsc") out.sort((a,b) => a.price - b.price);
+        if (s === "roiDesc") out.sort((a,b) => b.roi - a.roi);
+        if (s === "featured") out.sort((a,b) => (b.roi - a.roi)); // simple default
+
+        return out;
+      }
+
+      function render(){
+        const opp = applyFilters(OPPORTUNITIES);
+        oppGrid.innerHTML = opp.map(cardOpportunity).join("");
+
+        consultGrid.innerHTML = CONSULTING.map(cardSimple).join("");
+        studyGrid.innerHTML = STUDIES.map(cardSimple).join("");
+
+        $$("[data-open]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-open");
+            const item = OPPORTUNITIES.find(x => x.id === id);
+            if (!item) return;
+            openConsult();
+            // Pre-fill some context safely
+            const details = $("#details");
+            if (details) details.value = safeText(`Interested in: ${item.title} | ROI ${item.roi}% | Price ${formatMoney(item.price)}`);
+          });
+        });
+
+        $$("[data-open-consult]").forEach(btn => {
+          btn.addEventListener("click", openConsult);
+        });
+      }
+
+      function openConsult(){
+        consultOverlay.classList.add("open");
+        consultOverlay.setAttribute("aria-hidden", "false");
+      }
+      function closeConsultModal(){
+        consultOverlay.classList.remove("open");
+        consultOverlay.setAttribute("aria-hidden", "true");
+      }
+
+      function validateForm(data){
+        const name = safeText(data.fullName);
+        const email = safeText(data.email);
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || name.length < 2) return "Please enter your full name.";
+        if (!okEmail) return "Please enter a valid email.";
+        if (!data.service) return "Please select a service.";
+        if (!data.budget) return "Please select a budget range.";
+        return "";
+      }
+
+      async function init(){
+        try{
+          await inject("header.html", headerMount);
+          await inject("footer.html", footerMount);
+        }catch(err){
+          console.error(err);
+          headerMount.innerHTML = "<div style='padding:12px 16px; color:rgba(247,242,232,.72)'>Header failed to load. Run via a local server.</div>";
+          footerMount.innerHTML = "<div style='padding:12px 16px; color:rgba(247,242,232,.72)'>Footer failed to load. Run via a local server.</div>";
+        }
+
+        // Header events
+        window.addEventListener("ack:openConsultation", openConsult);
+        window.addEventListener("ack:search", (e) => {
+          searchQuery = safeText(e?.detail?.q || "");
+          render();
+        });
+
+        // Buttons
+        $("#openConsulting").addEventListener("click", openConsult);
+        $("#scrollOpp").addEventListener("click", () => {
+          document.getElementById("opportunities").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Chips
+        $$(".chip").forEach(ch => {
+          ch.addEventListener("click", () => {
+            $$(".chip").forEach(x => x.classList.remove("active"));
+            ch.classList.add("active");
+            activeType = ch.getAttribute("data-type") || "all";
+            render();
+          });
+        });
+
+        if (sortSelect) sortSelect.addEventListener("change", render);
+
+        // Modal bindings
+        closeConsult.addEventListener("click", closeConsultModal);
+        consultOverlay.addEventListener("click", (e) => {
+          if (e.target === consultOverlay) closeConsultModal();
+        });
+
+        // Footer events (optional; safe no-op if not used)
+        window.addEventListener("ack:openPolicy", () => openConsult()); // reuse modal as demo
+        window.addEventListener("ack:openPrivacy", () => openConsult());
+        window.addEventListener("ack:openContact", () => openConsult());
+
+        // Form submit (demo)
+        consultForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const data = {
+            fullName: $("#fullName").value,
+            email: $("#email").value,
+            service: $("#service").value,
+            budget: $("#budget").value,
+            details: $("#details").value
+          };
+
+          const err = validateForm(data);
+          if (err){
+            formMsg.textContent = err;
+            return;
+          }
+
+          // Demo save locally
+          try{
+            const payload = {
+              fullName: safeText(data.fullName),
+              email: safeText(data.email),
+              service: safeText(data.service),
+              budget: safeText(data.budget),
+              details: safeText(data.details),
+              ts: new Date().toISOString()
+            };
+
+            const raw = localStorage.getItem("ack_consult_requests");
+            const list = raw ? JSON.parse(raw) : [];
+            const safeList = Array.isArray(list) ? list : [];
+            safeList.push(payload);
+            localStorage.setItem("ack_consult_requests", JSON.stringify(safeList));
+
+            formMsg.textContent = "Submitted successfully ✓ (demo saved locally)";
+            consultForm.reset();
+          }catch{
+            formMsg.textContent = "Error saving the request. Try again.";
+          }
+        });
+
+        render();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

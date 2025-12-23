@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Header - ACKD2 Real Estate</title>
+
+  <style>
+    :root{
+      --black-950:#070707;
+      --black-900:#0b0b0c;
+      --black-850:#101013;
+      --black-800:#131318;
+
+      --beige-1:#f3ead7;
+      --beige-2:#e7d8b7;
+      --beige-3:#d8c7a3;
+
+      --text:#f7f2e8;
+      --muted: rgba(247,242,232,.72);
+
+      --stroke: rgba(231,216,183,.14);
+      --shadow: 0 16px 44px rgba(0,0,0,.45);
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+
+      --focus: 0 0 0 3px rgba(231,216,183,.28);
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .ack-header{
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background:
+        radial-gradient(1200px 520px at 20% -40%, rgba(231,216,183,.10), transparent 55%),
+        linear-gradient(180deg, var(--black-900), var(--black-800));
+      border-bottom: 1px solid var(--stroke);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      text-decoration:none;
+      color: var(--text);
+      min-width: 230px;
+    }
+
+    .logo{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background:
+        radial-gradient(120% 120% at 10% 0%, rgba(243,234,215,.65), rgba(231,216,183,.25)),
+        linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55));
+      border: 1px solid rgba(231,216,183,.22);
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink: 0;
+    }
+    .logo span{
+      color: #0b0b0c;
+      font-weight: 900;
+      letter-spacing: .4px;
+      background: linear-gradient(180deg, var(--beige-1), var(--beige-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 16px;
+    }
+
+    .brandText{
+      line-height: 1.05;
+      display:flex;
+      flex-direction: column;
+    }
+    .brandName{
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 16px;
+    }
+    .brandTag{
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav a{
+      text-decoration:none;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .nav a:hover{
+      color: var(--text);
+      background: rgba(231,216,183,.06);
+      border-color: rgba(231,216,183,.14);
+      transform: translateY(-1px);
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      justify-content: flex-end;
+      min-width: 280px;
+    }
+
+    .search{
+      position: relative;
+      width: min(340px, 40vw);
+    }
+    .search input{
+      width:100%;
+      background: rgba(231,216,183,.06);
+      border: 1px solid rgba(231,216,183,.14);
+      color: var(--text);
+      padding: 12px 12px 12px 40px;
+      border-radius: 14px;
+      outline:none;
+    }
+    .search input:focus{
+      box-shadow: var(--focus);
+      border-color: rgba(231,216,183,.22);
+    }
+    .search .icon{
+      position:absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity:.85;
+      pointer-events:none;
+      font-size: 15px;
+    }
+
+    .btn{
+      background: rgba(231,216,183,.08);
+      border: 1px solid rgba(231,216,183,.14);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      background: rgba(231,216,183,.12);
+      border-color: rgba(231,216,183,.18);
+      transform: translateY(-1px);
+    }
+    .btn:focus{ outline:none; box-shadow: var(--focus); }
+
+    .pill{
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(243,234,215,.16), rgba(231,216,183,.06));
+      border: 1px solid rgba(231,216,183,.16);
+      color: rgba(231,216,183,.9);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .hamburger{ display:none; }
+
+    /* Mobile drawer */
+    .drawer{
+      display:none;
+      border-top: 1px solid rgba(231,216,183,.12);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px 14px;
+    }
+    .drawer a{
+      display:block;
+      text-decoration:none;
+      color: var(--muted);
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+    .drawer a:hover{
+      color: var(--text);
+      background: rgba(231,216,183,.06);
+      border-color: rgba(231,216,183,.14);
+    }
+    .drawer.open{ display:block; }
+
+    @media (max-width: 980px){
+      .nav{ display:none; }
+      .hamburger{ display:flex; }
+      .actions{ min-width: unset; }
+      .brand{ min-width: unset; }
+      .search{ width: min(420px, 52vw); }
+    }
+    @media (max-width: 560px){
+      .search{ display:none; }
+      .pill{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="ack-header" role="banner">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Go to homepage">
+        <div class="logo" aria-hidden="true"><span>A2</span></div>
+        <div class="brandText">
+          <div class="brandName">ACKD2 Real Estate</div>
+          <div class="brandTag">Opportunities • Consulting • Studies</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#opportunities">Opportunities</a>
+        <a href="#consulting">Consulting</a>
+        <a href="#studies">Studies</a>
+        <a href="#insights">Insights</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <span class="pill" aria-hidden="true">Premium Real Estate</span>
+
+        <div class="search" role="search">
+          <span class="icon" aria-hidden="true">⌕</span>
+          <input id="ackSearch" type="search" placeholder="Search by city, type, ROI..." autocomplete="off" />
+        </div>
+
+        <button class="btn" id="ackCta" type="button" aria-label="Request consultation">
+          ✦ <span>Request Consultation</span>
+        </button>
+
+        <button class="btn hamburger" id="ackMenuBtn" type="button" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer" id="ackDrawer" aria-label="Mobile menu">
+      <a href="#opportunities">Opportunities</a>
+      <a href="#consulting">Consulting</a>
+      <a href="#studies">Studies</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <script>
+    (function(){
+      const byId = (id) => document.getElementById(id);
+
+      const drawer = byId("ackDrawer");
+      const menuBtn = byId("ackMenuBtn");
+      const ctaBtn = byId("ackCta");
+      const search = byId("ackSearch");
+
+      function safeText(v){
+        return String(v || "").replace(/[<>]/g, "").trim().slice(0, 90);
+      }
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener("click", () => drawer.classList.toggle("open"));
+      }
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener("click", () => {
+          window.dispatchEvent(new CustomEvent("ack:openConsultation"));
+        });
+      }
+
+      if (search) {
+        search.addEventListener("input", () => {
+          const q = safeText(search.value);
+          window.dispatchEvent(new CustomEvent("ack:search", { detail: { q } }));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
